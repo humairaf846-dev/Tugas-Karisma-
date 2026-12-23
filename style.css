@@ -1,0 +1,166 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #eaf6fd;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  color: #1e88c9;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  width: 100%;
+}
+
+header {
+  background-color: #87ceeb;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #0d3b56;
+}
+
+nav a {
+  color: #0d3b56;
+  margin-left: 20px;
+}
+
+nav a.aktif {
+  font-weight: bold;
+  border-bottom: 2px solid #0d3b56;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.breadcrumb {
+  font-size: 14px;
+}
+
+.berita-utama {
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.kategori {
+  background-color: #87ceeb;
+  color: #0d3b56;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+h2 {
+  color: #1e88c9;
+}
+
+.ringkasan {
+  font-size: 18px;
+  color: #555;
+}
+
+.info, .keterangan, small {
+  font-size: 13px;
+  color: gray;
+}
+
+.daftar-isi {
+  background-color: #eaf6fd;
+  padding: 10px 15px;
+  margin-top: 15px;
+}
+
+.daftar-isi ul {
+  margin: 5px 0;
+}
+
+blockquote {
+  border-left: 4px solid #87ceeb;
+  margin: 15px 0;
+  padding-left: 15px;
+  font-style: italic;
+}
+
+.berita-terkait {
+  margin-top: 30px;
+}
+
+.daftar-berita {
+  display: flex;
+  gap: 15px;
+}
+
+.kartu {
+  background-color: white;
+  padding: 10px;
+  border-radius: 5px;
+  flex: 1;
+}
+
+.kartu h3 {
+  font-size: 16px;
+}
+
+.ke-atas {
+  text-align: center;
+}
+
+footer {
+  background-color: #87ceeb;
+  color: #0d3b56;
+  text-align: center;
+  padding: 10px;
+}
+
+footer a {
+  color: #0d3b56;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .daftar-berita {
+    flex-direction: column;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h2, article, section, footer {
+  scroll-margin-top: 80px;
+}
