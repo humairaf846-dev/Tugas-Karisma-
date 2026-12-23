@@ -4,7 +4,186 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kabar Kini - Berita</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #eaf6fd;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #1e88c9;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      width: 100%;
+    }
+
+    header {
+      background-color: #87ceeb;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0d3b56;
+    }
+
+    nav a {
+      color: #0d3b56;
+      margin-left: 20px;
+    }
+
+    nav a.aktif {
+      font-weight: bold;
+      border-bottom: 2px solid #0d3b56;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+    }
+
+    .berita-utama {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .kategori {
+      background-color: #87ceeb;
+      color: #0d3b56;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin: 10px 0;
+    }
+
+    h2 {
+      color: #1e88c9;
+    }
+
+    .ringkasan {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .info, .keterangan, small {
+      font-size: 13px;
+      color: gray;
+    }
+
+    .daftar-isi {
+      background-color: #eaf6fd;
+      padding: 10px 15px;
+      margin-top: 15px;
+    }
+
+    .daftar-isi ul {
+      margin: 5px 0;
+    }
+
+    blockquote {
+      border-left: 4px solid #87ceeb;
+      margin: 15px 0;
+      padding-left: 15px;
+      font-style: italic;
+    }
+
+    .berita-terkait {
+      margin-top: 30px;
+    }
+
+    .daftar-berita {
+      display: flex;
+      gap: 15px;
+    }
+
+    .kartu {
+      background-color: white;
+      padding: 10px;
+      border-radius: 5px;
+      flex: 1;
+    }
+
+    .kartu h3 {
+      font-size: 16px;
+    }
+
+    .ke-atas {
+      text-align: center;
+    }
+
+    footer {
+      background-color: #87ceeb;
+      color: #0d3b56;
+      text-align: center;
+      padding: 10px;
+    }
+
+    footer a {
+      color: #0d3b56;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .daftar-berita {
+        flex-direction: column;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    h2, article, section, footer {
+      scroll-margin-top: 80px;
+    }
+
+    .detail {
+      display: none;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    .detail:target {
+      display: block;
+    }
+  </style>
 </head>
 <body id="atas">
 
@@ -70,24 +249,52 @@
       <h2>Berita Terkait</h2>
       <div class="daftar-berita">
         <div class="kartu">
-          <a href="berita-hujan.html"><img src="https://picsum.photos/seed/hujan/400/250" alt="Hujan"></a>
-          <h3><a href="berita-hujan.html">BMKG: Hujan Lebat Hingga Akhir Pekan</a></h3>
+          <a href="#berita-hujan"><img src="https://picsum.photos/seed/hujan/400/250" alt="Hujan"></a>
+          <h3><a href="#berita-hujan">BMKG: Hujan Lebat Hingga Akhir Pekan</a></h3>
           <p>Warga diminta waspada banjir.</p>
           <small>22 Desember 2026</small>
         </div>
         <div class="kartu">
-          <a href="berita-lomba.html"><img src="https://picsum.photos/seed/robot/400/250" alt="Teknologi"></a>
-          <h3><a href="berita-lomba.html">Lomba Inovasi Mahasiswa Kembali Digelar</a></h3>
+          <a href="#berita-lomba"><img src="https://picsum.photos/seed/robot/400/250" alt="Teknologi"></a>
+          <h3><a href="#berita-lomba">Lomba Inovasi Mahasiswa Kembali Digelar</a></h3>
           <p>Mahasiswa diajak membuat solusi untuk masalah sekitar.</p>
           <small>21 Desember 2026</small>
         </div>
         <div class="kartu">
-          <a href="berita-pompa.html"><img src="https://picsum.photos/seed/kota/400/250" alt="Kota"></a>
-          <h3><a href="berita-pompa.html">Pemda Siapkan 120 Pompa Air</a></h3>
+          <a href="#berita-pompa"><img src="https://picsum.photos/seed/kota/400/250" alt="Kota"></a>
+          <h3><a href="#berita-pompa">Pemda Siapkan 120 Pompa Air</a></h3>
           <p>Pompa disiapkan di daerah rawan genangan.</p>
           <small>20 Desember 2026</small>
         </div>
       </div>
+
+      <!-- isi berita terkait, muncul saat judulnya diklik -->
+      <article class="detail" id="berita-hujan">
+        <span class="kategori">Cuaca</span>
+        <h3>BMKG: Hujan Lebat Hingga Akhir Pekan</h3>
+        <p class="info">Oleh Andi Saputra | 22 Desember 2026</p>
+        <p>BMKG memperkirakan hujan dengan intensitas sedang hingga lebat akan terjadi di beberapa wilayah sampai akhir pekan ini.</p>
+        <p>Warga yang tinggal di dekat sungai diminta lebih waspada terhadap kemungkinan banjir dan tanah longsor.</p>
+        <a href="#berita-terkait">Tutup</a>
+      </article>
+
+      <article class="detail" id="berita-lomba">
+        <span class="kategori">Pendidikan</span>
+        <h3>Lomba Inovasi Mahasiswa Kembali Digelar</h3>
+        <p class="info">Oleh Siti Nurhaliza | 21 Desember 2026</p>
+        <p>Lomba inovasi teknologi untuk mahasiswa kembali dibuka tahun ini. Peserta diajak membuat karya yang bisa membantu menyelesaikan masalah di sekitar mereka.</p>
+        <p>Pendaftaran dibuka hingga akhir Januari dan dapat diikuti secara berkelompok.</p>
+        <a href="#berita-terkait">Tutup</a>
+      </article>
+
+      <article class="detail" id="berita-pompa">
+        <span class="kategori">Nasional</span>
+        <h3>Pemda Siapkan 120 Pompa Air</h3>
+        <p class="info">Oleh Budi Santoso | 20 Desember 2026</p>
+        <p>Pemerintah daerah menyiapkan 120 pompa air untuk menghadapi musim hujan tahun ini.</p>
+        <p>Pompa ditempatkan di daerah yang sering tergenang dan petugas berjaga selama 24 jam.</p>
+        <a href="#berita-terkait">Tutup</a>
+      </article>
     </section>
 
     <p class="ke-atas"><a href="#atas">Kembali ke atas</a></p>
