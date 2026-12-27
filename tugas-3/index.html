@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Antarmuka aplikasi daftar tugas dengan HTML dan CSS.">
+  <title>Coret: Daftar Tugas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#daftar">Langsung ke daftar tugas</a>
+
+  <header class="site-header">
+    <p class="logo">Coret</p>
+    <nav aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li><a href="#hari-ini">Hari ini</a></li>
+        <li><a href="#besok">Besok</a></li>
+        <li><a href="#minggu-ini">Minggu ini</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div class="intro">
+      <h1>Minggu, <time datetime="2026-12-27">27 Desember</time></h1>
+      <p>Centang tugas yang sudah beres, lalu lihat tintanya mengisi hari.</p>
+    </div>
+
+    <!-- Formulir tampilan saja: tombol belum menyimpan data -->
+    <form class="add-form" aria-labelledby="judul-form">
+      <h2 id="judul-form">Tambah tugas</h2>
+      <div class="field field-wide">
+        <label for="nama-tugas">Nama tugas</label>
+        <input type="text" id="nama-tugas" name="nama" placeholder="Misalnya: baca bab 3" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tenggat">Tenggat</label>
+        <input type="date" id="tenggat" name="tenggat" value="2026-12-27">
+      </div>
+      <div class="field">
+        <label for="kategori">Kategori</label>
+        <select id="kategori" name="kategori">
+          <option>Kuliah</option>
+          <option>Pribadi</option>
+          <option>Organisasi</option>
+        </select>
+      </div>
+      <button type="button">Tambah tugas</button>
+    </form>
+
+    <div class="tasks" id="daftar">
+      <fieldset class="filter">
+        <legend>Tampilkan</legend>
+        <input type="radio" name="filter" id="f-semua" checked>
+        <label for="f-semua">Semua</label>
+        <input type="radio" name="filter" id="f-aktif">
+        <label for="f-aktif">Belum selesai</label>
+        <input type="radio" name="filter" id="f-selesai">
+        <label for="f-selesai">Selesai</label>
+      </fieldset>
+
+      <section id="hari-ini" aria-labelledby="judul-hari-ini">
+        <h2 id="judul-hari-ini">Hari ini</h2>
+        <ul class="task-list">
+          <li class="task">
+            <input type="checkbox" id="t1" checked>
+            <label for="t1"><span class="task-name">Rapikan catatan praktikum Java</span></label>
+            <p class="task-meta">Kuliah, <time datetime="2026-12-27T09:00">09.00</time></p>
+          </li>
+          <li class="task">
+            <input type="checkbox" id="t2" checked>
+            <label for="t2"><span class="task-name">Bayar tagihan internet</span></label>
+            <p class="task-meta">Pribadi, <time datetime="2026-12-27T12:00">12.00</time></p>
+          </li>
+          <li class="task">
+            <input type="checkbox" id="t3">
+            <label for="t3"><span class="task-name">Selesaikan halaman web HTML dan CSS</span></label>
+            <p class="task-meta"><strong>Penting</strong> Kuliah, <time datetime="2026-12-27T20:00">20.00</time></p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="besok" aria-labelledby="judul-besok">
+        <h2 id="judul-besok">Besok</h2>
+        <ul class="task-list">
+          <li class="task">
+            <input type="checkbox" id="t4">
+            <label for="t4"><span class="task-name">Kirim notulen rapat ke grup panitia</span></label>
+            <p class="task-meta">Organisasi, <time datetime="2026-12-28T10:00">10.00</time></p>
+          </li>
+          <li class="task">
+            <input type="checkbox" id="t5">
+            <label for="t5"><span class="task-name">Kembalikan buku ke perpustakaan</span></label>
+            <p class="task-meta">Kuliah, <time datetime="2026-12-28T15:00">15.00</time></p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="minggu-ini" aria-labelledby="judul-minggu-ini">
+        <h2 id="judul-minggu-ini">Minggu ini</h2>
+        <ul class="task-list">
+          <li class="task">
+            <input type="checkbox" id="t6">
+            <label for="t6"><span class="task-name">Latihan presentasi kelompok</span></label>
+            <p class="task-meta"><strong>Penting</strong> Kuliah, <time datetime="2026-12-30">Rabu</time></p>
+          </li>
+          <li class="task">
+            <input type="checkbox" id="t7">
+            <label for="t7"><span class="task-name">Telepon Ibu dan Ayah</span></label>
+            <p class="task-meta">Pribadi, <time datetime="2026-12-31">Kamis</time></p>
+          </li>
+          <li class="task">
+            <input type="checkbox" id="t8">
+            <label for="t8"><span class="task-name">Susun rencana belajar Januari</span></label>
+            <p class="task-meta">Pribadi, <time datetime="2027-01-02">Sabtu</time></p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Harus setelah daftar: angka dihitung oleh CSS counter -->
+    <aside class="progress" aria-labelledby="judul-progres">
+      <h2 id="judul-progres">Sudah dicoret</h2>
+      <p class="progress-count"></p>
+      <div class="progress-bar" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="progress-note"></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Coret, dibuat dengan HTML dan CSS tanpa JavaScript.</p>
+  </footer>
+</body>
+</html>
